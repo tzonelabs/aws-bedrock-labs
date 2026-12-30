@@ -1,0 +1,82 @@
+<mxfile host="65bd71144e">
+    <diagram id="p2-overview" name="Serverless Chat API">
+        <mxGraphModel dx="601" dy="799" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=default;strokeColor=none;" value="" vertex="1">
+                    <mxGeometry height="1400" width="2400" x="270" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;spacing=8;" value="&lt;b&gt;Project 1: Serverless GenAI Chat API on Amazon Bedrock&lt;/b&gt;&lt;br&gt;REST API + API key + usage plan (no Cognito) | us-east-1 | v1.0" vertex="1">
+                    <mxGeometry height="60" width="620" x="40" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloud" parent="1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;fontSize=13;" value="AWS Cloud (us-east-1)" vertex="1">
+                    <mxGeometry height="900" width="1340" x="280" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="client" parent="1" style="shape=mxgraph.aws4.client;fillColor=#232F3D;strokeColor=none;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="Client&lt;br&gt;(curl / CloudShell)" vertex="1">
+                    <mxGeometry height="78" width="78" x="100" y="600" as="geometry"/>
+                </mxCell>
+                <mxCell id="apigw" parent="1" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fillColor=#E7157B;strokeColor=#ffffff;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="API Gateway&lt;br&gt;REST API, POST /chat&lt;br&gt;stage: dev" vertex="1">
+                    <mxGeometry height="78" width="78" x="420" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="usage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;dashed=1;fontSize=11;" value="&lt;b&gt;Usage plan + API key&lt;/b&gt;&lt;br&gt;5 rps, burst 10, 1000/day&lt;br&gt;API key required = true" vertex="1">
+                    <mxGeometry height="60" width="200" x="360" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="iam" parent="1" style="shape=mxgraph.aws4.role;fillColor=#DD344C;strokeColor=none;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="IAM Role&lt;br&gt;chat-lambda-role&lt;br&gt;(both Lambdas)" vertex="1">
+                    <mxGeometry height="52" width="78" x="740" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="chat" parent="1" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="Lambda&lt;br&gt;chat-handler&lt;br&gt;Python 3.12, 28 s" vertex="1">
+                    <mxGeometry height="78" width="78" x="740" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="ddb" parent="1" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#C925D1;strokeColor=#ffffff;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="DynamoDB&lt;br&gt;chat-sessions&lt;br&gt;TTL: expires_at" vertex="1">
+                    <mxGeometry height="78" width="78" x="1100" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="cw" parent="1" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;fillColor=#E7157B;strokeColor=#ffffff;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="CloudWatch Logs&lt;br&gt;Logs Insights: tokens" vertex="1">
+                    <mxGeometry height="78" width="78" x="740" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="bedrock" parent="1" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;fillColor=#01A88D;strokeColor=#ffffff;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="Amazon Bedrock Runtime&lt;br&gt;Nova Lite" vertex="1">
+                    <mxGeometry height="78" width="78" x="1100" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="stream" parent="1" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;sketch=0;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;" value="Lambda&lt;br&gt;chat-stream&lt;br&gt;Node.js 20, Function URL&lt;br&gt;RESPONSE_STREAM" vertex="1">
+                    <mxGeometry height="78" width="78" x="740" y="840" as="geometry"/>
+                </mxCell>
+                <mxCell id="lane1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontColor=#232F3E;" value="STANDARD PATH: JSON reply with conversation memory" vertex="1">
+                    <mxGeometry height="30" width="360" x="920" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="lane2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontColor=#232F3E;" value="STREAMING PATH: tokens arrive as generated" vertex="1">
+                    <mxGeometry height="30" width="360" x="920" y="880" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;verticalAlign=bottom;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="apigw" value="x-api-key">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="apigw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="chat" value="proxy">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="chat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;verticalAlign=bottom;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ddb" value="history">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="chat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;verticalAlign=bottom;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="bedrock" value="Converse">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="chat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;labelBackgroundColor=#F5F5F5;fontSize=11;align=right;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cw" value="logs">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;labelBackgroundColor=#F5F5F5;fontSize=11;align=right;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cw" value="logs">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="bedrock" value="ConverseStream">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;verticalAlign=bottom;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="stream" value="Function URL">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="iam" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;labelBackgroundColor=#F5F5F5;fontSize=11;align=right;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="chat" value="assumes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;spacing=8;" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;Solid line: request / data flow&lt;br&gt;Dashed line: logging and role assumption" vertex="1">
+                    <mxGeometry height="70" width="360" x="40" y="1060" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
