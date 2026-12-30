@@ -1,4 +1,4 @@
-# Project 2: Serverless GenAI Chat API (architecture guide)
+# Lab 01: Serverless GenAI Chat API (architecture guide)
 
 Companion to `serverless-chat-api.drawio`. Variant: REST API with API key and usage plan, no Cognito. Region us-east-1.
 
